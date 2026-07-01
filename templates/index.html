@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchPad AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        textarea { width: 100%; height: 100px; padding: 10px; margin-bottom: 10px; }
+        button { background: #007BFF; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+        .report-box { background: #f4f4f4; padding: 20px; border-radius: 5px; margin-top: 20px; white-space: pre-wrap; }
+        .download-btn { background: #28a745; margin-top: 10px; display: inline-block; text-decoration: none; color: white; padding: 10px 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>LaunchPad AI</h1>
+    <p>Submit your startup idea for a comprehensive Gemini AI validation report.</p>
+    <form method="POST">
+        <textarea name="startup_idea" placeholder="Describe your startup business idea here..." required>{{ idea if idea else '' }}</textarea>
+        <button type="submit">Analyze Idea</button>
+    </form>
+    {% if report %}
+        <h2>Analysis Results</h2>
+        <a href="/download-pdf" class="download-btn">📥 Download PDF Report</a>
+        <div class="report-box">{{ report }}</div>
+    {% endif %}
+</body>
+</html>
